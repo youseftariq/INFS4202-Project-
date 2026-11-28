@@ -1,15 +1,3 @@
-<!--
-TEAM CHECKLIST: delete this block before making the PDF.
-Done: Yousef's AI log rows and reflection (#67, #68, #69, #74); Qudama's reflection (#70); the known-failures list (#73);
-#72 in the totals (51 issues); names and student IDs on the cover; the three test-only exceptions in Q4; the six AI findings
-are not filed and stay out of the totals (Yousef, 28/11); the Q2 confirmation sentence (Yousef, 28/11); team name Group 10;
-the second-member confirmations and the re-run of #48–#51, #53 are skipped (team decision, 29/11).
-Still open:
-- Cover page: add the final tag date.
-- Check every number against GitHub and main on the day; then make the PDF (at most 15 pages + appendices),
-  save it as docs/final-report.pdf, merge, add the instructor as collaborator, tag `final`.
--->
-
 # UniPlace acceptance testing: final report
 
 | Field | Value |
@@ -19,7 +7,7 @@ Still open:
 | Team name | Group 10 |
 | Members | Salman Ghazi, 60300519 · Qudama al Dulaimi, 60306911 · Yousef Natsheh, 60307770 |
 | Repository | https://github.com/youseftariq/INFS4202-Project- (private; the instructor is a collaborator) |
-| Final tag and date | `final`, *[dd/MM/yyyy]* |
+| Final tag and date | `final`, 29/11/2026 |
 | Primary modules | Offers & Allowance (Salman) · Applications (Qudama) · Users & Access / Security (Yousef) |
 | Declaration | We declare that this work is our own, that every AI-assisted part is recorded in our AI usage log, and that every reported defect was reproduced by us on the running system. |
 
@@ -134,7 +122,8 @@ fallback) and Playwright (not needed).
 **Git workflow, and how well we followed it:**
 - **Branches and reviews.** Work ran on `<member>/<topic>` branches and reached `main` only through pull requests.
   - Most pull requests had a teammate's approval before merging.
-  - #31 was merged before its review points were fixed; the fixes came in #45.
+  - #31, #69, #70 and #71 were merged before their review points were answered. The points were handled afterwards,
+    in #45, #74 and in this report.
   - #43 and #44 were merged without a review.
 
   Reviews found real problems. For example, the review of #31 checked eight code predictions against the source and
@@ -401,27 +390,46 @@ We did not run the optional prompt-improvement experiment.
 
 ## Lessons learned
 
-*[Team draft. Edit together.]*
-
 **What worked:**
-- **Planning by risk.** The six risks in the Q2 table led directly to 20 of the 51 defects, including 8 of the 9 Critical ones.
-- **Failing tests as evidence.** A failing test with the issue number in its name made each defect easy to check and to
-  demonstrate. Small scripts made "impossible by hand" defects, like the race, repeatable.
-- **Reviews.** They caught a duplicate (#29), a wrong expected value (TC-APP-009) and numbers that didn't match (#21).
-- **Coverage.** It was most useful for finding paths nobody had tested, which is how #41 was found.
+- **Planning by risk.** The six risks in the Q2 table led directly to 20 of the 51 defects, including 8 of the 9
+  Critical ones. Most of our effort went where the defects actually were.
+- **Testing the Portal–Engine seam from both sides.** White-box tests on the Portal showed what it sends and how it
+  handles failures. Black-box tests on the Engine showed what it answers. Together they found defects that neither side
+  shows alone: #15, #29, #39, #40, #41, #51, #54 and #59.
+- **Boundary values taken from the Requirements.** Most Engine defects sit exactly on a boundary ("at least",
+  "30 or more", day 180, 120 minutes), so testing just below, at and just above each limit paid off.
+- **Failing tests as evidence.** A test named after its test case and requirement, linked from its issue, makes each
+  defect easy to check, demonstrate and track. Small scripts made defects that are impossible to trigger by hand, like
+  the last-seat race, repeatable.
+- **Reviews.** Reading each other's pull requests caught a duplicate (#29), a wrong expected value (TC-APP-009) and
+  timings that didn't match (#21).
+- **Coverage used as a map.** Coverage was most useful for showing where nobody had tested: the one uncovered error
+  path in `OfferService` led to #41. It was not useful as a score: `MatchScoreService` had 100% branch coverage and
+  still the wrong cache key (#40).
 
 **What did not:**
-- **CI was red from the first defect test.** For most of the project a new broken test would have been invisible. The
-  known-failures list should have come with the first failing test.
-- **Some process steps were skipped under time pressure:** some pull requests were merged without review, and the
-  second-member confirmation was not done.
-- **The AI evaluation was limited by the free model:** slow, with a daily limit. Its checks are not yet test cases in
-  the matrix.
+- **CI was red from the first defect test.** For most of the project a newly broken test would have been invisible. The
+  known-failures list came late (27/11); it should have come with the first failing test.
+- **Some process steps were skipped under time pressure:**
+  - Two pull requests were merged without a review, and four before their review points were answered.
+  - The second-member "Reproduced" confirmation was not done.
+- **Error paths came late.** The Engine-down cases for accepting an offer (#41) and the refusal messages (#72) were found
+  in the last days. They should have been tested together with the main flows.
+- **Not everything designed was run.** 10 of the 103 test cases are still *Not run* or blocked.
+- **Shared files caused merge conflicts.** Every module edited the same `test-cases.md` and `ai-usage-log.md`, so
+  almost every merge needed a conflict fix.
+- **The AI evaluation was limited by the free model.** It was slow (19 s on average) and had a daily limit. Its six
+  findings were not filed, and its checks are not test cases in the matrix.
 
 **What we would do differently:**
-- Agree the known-failures rule and the review rule on day one.
-- Confirm each other's Critical issues the day they are filed.
-- Run the AI evaluation early enough to try one prompt change and measure it.
+- Agree the known-failures rule and the review rule on day one, and confirm each other's Critical issues the day they
+  are filed.
+- For every Engine call, test the failure path (the Engine down, the Engine answering an error) as soon as the main
+  path works.
+- Work out the expected results from the Requirements before writing or generating the test code.
+- Merge small pull requests often, or keep one section file per module, so the shared files don't conflict.
+- Start the AI evaluation early enough to try one prompt change, with a criterion stated before the runs, and measure
+  it.
 
 ## Appendices
 
