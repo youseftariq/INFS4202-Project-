@@ -1,15 +1,14 @@
 <!--
 TEAM CHECKLIST: delete this block before making the PDF.
-Done: Yousef's AI log rows and reflection (#67, #68, #69); Qudama's reflection (#70); the known-failures list (#73);
-#72 in the totals (51 issues); names and student IDs on the cover; the three test-only exceptions in Q4.
+Done: Yousef's AI log rows and reflection (#67, #68, #69, #74); Qudama's reflection (#70); the known-failures list (#73);
+#72 in the totals (51 issues); names and student IDs on the cover; the three test-only exceptions in Q4; the six AI findings
+are not filed and stay out of the totals (Yousef, 28/11); the Q2 confirmation sentence (Yousef, 28/11).
 Still open:
 - Cover page: add the team name and the final tag date.
+- Optional (Qudama asked): Salman or Yousef confirms #48, #49, #50, #51, #53 and #72 with a "Reproduced" comment.
+  If that is done, change the Q2 sentence on the second-member confirmation to say so.
 - Qudama: re-run #48, #49, #50, #51 and #53 yourself and update your reflection. It says Claude carried out those
   reproductions, while the cover declares every defect was "reproduced by us".
-- AI findings AI-03, AI-05, AI-06, AI-09, AI-10, AI-11 are not filed yet: file them with steps a grader can repeat, or
-  keep them out of the defect totals (they are out of the totals below).
-- "Reproduced" confirmations (strategy, defect workflow step 3): do them for the Critical and Major issues, or keep the
-  sentence in Q2 that says they were not done.
 - Check every number against GitHub and main on the day; then make the PDF (at most 15 pages + appendices),
   save it as docs/final-report.pdf, merge, add the instructor as collaborator, tag `final`.
 -->
@@ -158,7 +157,9 @@ fallback) and Playwright (not needed).
   2. Add one category, one severity and one priority label, and the finder as assignee.
   3. Link a failing test where possible.
 
-  *[The strategy also asks a second member to confirm each defect; state here whether this was done.]*
+  The strategy also asked a second member to confirm each defect with a "Reproduced" comment. We did not do this:
+  each defect was reproduced by the member who found it, and the second check came from the reviews of the pull
+  requests that added its test cases and tests.
 
 **What we changed, and why** (all dated in the change log):
 - **New level:** reproduction scripts, for defects a person can't trigger by hand.
@@ -366,7 +367,7 @@ causes explain most of the 51 defects.
 
 ## Use of AI
 
-**As a tool in our work** (`docs/ai-usage-log.md`, 25 rows, each with what was kept, changed and rejected):
+**As a tool in our work** (`docs/ai-usage-log.md`, 26 rows, each with what was kept, changed and rejected):
 - **Where it helped:** reading code fast against the Requirements (all six of Salman's offer leads became real defects),
   writing repetitive test code (Engine start-up, controllable clocks, WireMock, k6 logins) and drafting report text.
 - **Where it was wrong:**
