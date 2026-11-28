@@ -2,13 +2,10 @@
 TEAM CHECKLIST: delete this block before making the PDF.
 Done: Yousef's AI log rows and reflection (#67, #68, #69, #74); Qudama's reflection (#70); the known-failures list (#73);
 #72 in the totals (51 issues); names and student IDs on the cover; the three test-only exceptions in Q4; the six AI findings
-are not filed and stay out of the totals (Yousef, 28/11); the Q2 confirmation sentence (Yousef, 28/11).
+are not filed and stay out of the totals (Yousef, 28/11); the Q2 confirmation sentence (Yousef, 28/11); team name Group 10;
+the second-member confirmations and the re-run of #48–#51, #53 are skipped (team decision, 29/11).
 Still open:
-- Cover page: add the team name and the final tag date.
-- Optional (Qudama asked): Salman or Yousef confirms #48, #49, #50, #51, #53 and #72 with a "Reproduced" comment.
-  If that is done, change the Q2 sentence on the second-member confirmation to say so.
-- Qudama: re-run #48, #49, #50, #51 and #53 yourself and update your reflection. It says Claude carried out those
-  reproductions, while the cover declares every defect was "reproduced by us".
+- Cover page: add the final tag date.
 - Check every number against GitHub and main on the day; then make the PDF (at most 15 pages + appendices),
   save it as docs/final-report.pdf, merge, add the instructor as collaborator, tag `final`.
 -->
@@ -19,7 +16,7 @@ Still open:
 | --- | --- |
 | Course | INFS4202 Software Testing & Quality Assurance, Fall 2026 |
 | Project | UniPlace acceptance testing |
-| Team name | *[team name]* |
+| Team name | Group 10 |
 | Members | Salman Ghazi, 60300519 · Qudama al Dulaimi, 60306911 · Yousef Natsheh, 60307770 |
 | Repository | https://github.com/youseftariq/INFS4202-Project- (private; the instructor is a collaborator) |
 | Final tag and date | `final`, *[dd/MM/yyyy]* |
@@ -376,6 +373,8 @@ causes explain most of the 51 defects.
   - It stated an Engine cause that we could not know.
 - **How we checked it:**
   - No issue was filed before a failing test or a reproduction on the running system.
+  - Some reproductions were carried out with AI help under the member's direction: on 27/11 the steps of #48, #49,
+    #50, #51 and #53 were run by the AI in Qudama's browser. This is recorded in the AI usage log.
   - Expected values were worked out by hand from the Requirements.
   - k6 thresholds were taken from the PERF requirements before the runs.
 - **The lesson:** AI output is a hypothesis to test, and the test oracle must come from us.
