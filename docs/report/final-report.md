@@ -124,7 +124,7 @@ fallback) and Playwright (not needed).
   - Most pull requests had a teammate's approval before merging.
   - #31, #69, #70 and #71 were merged before their review points were answered. The points were handled afterwards,
     in #45, #74 and in this report.
-  - #43 and #44 were merged without a review.
+  - #43, #44 and #75 were merged without a review. #75 only corrected two counts in this report.
 
   Reviews found real problems. For example, the review of #31 checked eight code predictions against the source and
   widened #29 instead of letting a duplicate be filed.
@@ -411,7 +411,7 @@ We did not run the optional prompt-improvement experiment.
 - **CI was red from the first defect test.** For most of the project a newly broken test would have been invisible. The
   known-failures list came late (27/11); it should have come with the first failing test.
 - **Some process steps were skipped under time pressure:**
-  - Two pull requests were merged without a review, and four before their review points were answered.
+  - Three pull requests were merged without a review, and four before their review points were answered.
   - The second-member "Reproduced" confirmation was not done.
 - **Error paths came late.** The Engine-down cases for accepting an offer (#41) and the refusal messages (#72) were found
   in the last days. They should have been tested together with the main flows.
