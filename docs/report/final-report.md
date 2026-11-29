@@ -79,7 +79,7 @@ A lead became an issue only after a failing test or a reproduction on the runnin
 
 ## Q2. What process did we define, and did we follow it?
 
-The strategy is in `docs/test-strategy.md`. It has a dated change log of 9 changes after the first draft (21/11/2026).
+The strategy is in `docs/test-strategy.md`. It has a dated change log of 10 changes after the first draft (21/11/2026).
 
 **Risks and scope.** We scored twelve risks by impact × likelihood. The six that drove most effort are also where most of
 our defects came from:
@@ -353,7 +353,7 @@ causes explain most of the 51 defects.
 
 ## Use of AI
 
-**As a tool in our work** (`docs/ai-usage-log.md`, 26 rows, each with what was kept, changed and rejected):
+**As a tool in our work** (`docs/ai-usage-log.md`, 28 rows, each with what was kept, changed and rejected):
 - **Where it helped:** reading code fast against the Requirements (all six of Salman's offer leads became real defects),
   writing repetitive test code (Engine start-up, controllable clocks, WireMock, k6 logins) and drafting report text.
 - **Where it was wrong:**
