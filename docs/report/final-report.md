@@ -79,7 +79,7 @@ A lead became an issue only after a failing test or a reproduction on the runnin
 
 ## Q2. What process did we define, and did we follow it?
 
-The strategy is in `docs/test-strategy.md`. It has a dated change log of 9 changes after the first draft (21/11/2026).
+The strategy is in `docs/test-strategy.md`. It has a dated change log of 10 changes after the first draft (21/11/2026).
 
 **Risks and scope.** We scored twelve risks by impact × likelihood. The six that drove most effort are also where most of
 our defects came from:
@@ -124,7 +124,7 @@ fallback) and Playwright (not needed).
   - Most pull requests had a teammate's approval before merging.
   - #31, #69, #70 and #71 were merged before their review points were answered. The points were handled afterwards,
     in #45, #74 and in this report.
-  - #43 and #44 were merged without a review.
+  - #43, #44 and #75 were merged without a review. #75 only corrected two counts in this report.
 
   Reviews found real problems. For example, the review of #31 checked eight code predictions against the source and
   widened #29 instead of letting a duplicate be filed.
@@ -353,7 +353,7 @@ causes explain most of the 51 defects.
 
 ## Use of AI
 
-**As a tool in our work** (`docs/ai-usage-log.md`, 26 rows, each with what was kept, changed and rejected):
+**As a tool in our work** (`docs/ai-usage-log.md`, 28 rows, each with what was kept, changed and rejected):
 - **Where it helped:** reading code fast against the Requirements (all six of Salman's offer leads became real defects),
   writing repetitive test code (Engine start-up, controllable clocks, WireMock, k6 logins) and drafting report text.
 - **Where it was wrong:**
@@ -411,7 +411,7 @@ We did not run the optional prompt-improvement experiment.
 - **CI was red from the first defect test.** For most of the project a newly broken test would have been invisible. The
   known-failures list came late (27/11); it should have come with the first failing test.
 - **Some process steps were skipped under time pressure:**
-  - Two pull requests were merged without a review, and four before their review points were answered.
+  - Three pull requests were merged without a review, and four before their review points were answered.
   - The second-member "Reproduced" confirmation was not done.
 - **Error paths came late.** The Engine-down cases for accepting an offer (#41) and the refusal messages (#72) were found
   in the last days. They should have been tested together with the main flows.
